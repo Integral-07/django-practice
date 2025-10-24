@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %} 購入ステータス更新 {% endblock %}
+
+{% block main %}
+<h2>{{ object.name }}の購入ステータスを更新</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">更新</button>
+    <a href="{% url 'shoppinglist:list' %}">キャンセル</a>
+</form>
+{% endblock %}
